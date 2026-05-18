@@ -1,0 +1,44 @@
+
+services:
+
+  redis:
+    image: redis:7-alpine
+    container_name: emergency-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  triage-service:
+    build: ./backend/triage-service
+    container_name: emergency-triage
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - redis
+
+  route-service:
+    build: ./backend/route-service
+    container_name: emergency-route
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - TRIAGE_URL=http://triage-service:3001
+    depends_on:
+      - redis
+      - triage-service
+
+  frontend:
+    build: ./frontend
+    container_name: emergency-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - triage-service
+      - route-service
