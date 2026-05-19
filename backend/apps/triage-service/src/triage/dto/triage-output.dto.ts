@@ -43,6 +43,13 @@ export class TriageOutputDto {
   specialty: string[];
 
   @ApiProperty({
+    description: "Adresse de l'intervention",
+    example: '12 Rue de la Paix, Paris',
+    required: false,
+  })
+  adresse?: string;
+
+  @ApiProperty({
     description: 'Métadonnées de traitement',
     type: TriageMetadataDto,
   })
