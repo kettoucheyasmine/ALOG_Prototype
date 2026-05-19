@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
 
   triage-service:
-    build: ./backend/triage-service
+    build: ./backend/apps/triage-service
     container_name: emergency-triage
     ports:
       - "3001:3001"
@@ -20,7 +20,7 @@ services:
       - redis
 
   route-service:
-    build: ./backend/route-service
+    build: ./backend/apps/route-service
     container_name: emergency-route
     ports:
       - "3002:3002"
