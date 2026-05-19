@@ -6,14 +6,14 @@ import { firstValueFrom } from 'rxjs';
 @Injectable()
 export class ApiGatewayService {
   private readonly triageUrl: string;
+  private readonly routeUrl: string;
 
   constructor(
     private readonly http: HttpService,
     private readonly config: ConfigService,
   ) {
-    this.triageUrl =
-      this.config.getOrThrow<string>('TRIAGE_SERVICE_URL');
-      console.log('TRIAGE URL:', this.triageUrl);
+    this.triageUrl = this.config.getOrThrow<string>('TRIAGE_SERVICE_URL');
+    this.routeUrl = this.config.getOrThrow<string>('ROUTE_SERVICE_URL');
   }
 
   // ── Triage ──────────────────────────────────────────────────
@@ -33,5 +33,10 @@ export class ApiGatewayService {
   }
 
   // ── Route ───────────────────────────────────────────────────
-  
+  async computeRoute(patientCoords: any) {
+    const { data } = await firstValueFrom(
+      this.http.post(`${this.routeUrl}/route/calculate`, patientCoords),
+    );
+    return data;
+  }
 }

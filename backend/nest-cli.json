@@ -25,6 +25,15 @@
         "tsConfigPath": "apps/main/tsconfig.app.json"
       }
     },
+    "route-service": {
+      "type": "application",
+      "root": "apps/route-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/route-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/route-service/tsconfig.app.json"
+      }
+    },
     "triage-service": {
       "type": "application",
       "root": "apps/triage-service",

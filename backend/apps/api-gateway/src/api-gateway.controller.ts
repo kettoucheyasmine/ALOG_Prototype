@@ -17,5 +17,8 @@ export class ApiGatewayController {
   }
 
   // ── Route endpoints ─────────────────────────────────────────
-  
+  @Post('route/calculate')
+  computeRoute(@Body() patientCoords: any) {
+    return this.apiGatewayService.computeRoute(patientCoords);
+  }
 }

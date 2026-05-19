@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Antigravity",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -48, "left": -9.2, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potSpO2", "top": -145.2, "left": -201.6, "attrs": { "label": "SpO2" } },
+    { "type": "wokwi-potentiometer", "id": "potPulse", "top": -145.2, "left": 134.4, "attrs": { "label": "Rythme Cardiaque" } },
+    { "type": "wokwi-slide-switch", "id": "swNet", "top": 121.2, "left": -120.4, "attrs": { "label": "Reseau (ON/OFF)" } },
+    { "type": "wokwi-led", "id": "ledG", "top": 124.8, "left": 48, "attrs": { "color": "green", "label": "Normal" } },
+    { "type": "wokwi-led", "id": "ledR", "top": 124.8, "left": 105.6, "attrs": { "color": "red", "label": "Alerte / Offline" } }
+  ],
+  "connections": [
+    [ "esp:GND.1", "potSpO2:GND", "black", [ "h0" ] ],
+    [ "esp:3V3", "potSpO2:VCC", "red", [ "h0" ] ],
+    [ "esp:D34", "potSpO2:SIG", "blue", [ "h0" ] ],
+
+    [ "esp:GND.1", "potPulse:GND", "black", [ "h0" ] ],
+    [ "esp:3V3", "potPulse:VCC", "red", [ "h0" ] ],
+    [ "esp:D35", "potPulse:SIG", "orange", [ "h0" ] ],
+
+    [ "esp:GND.2", "swNet:1", "black", [ "h0" ] ],
+    [ "esp:D12", "swNet:2", "gray", [ "h0" ] ],
+
+    [ "esp:GND.2", "ledG:C", "black", [ "h0" ] ],
+    [ "esp:D2", "ledG:A", "green", [ "h0" ] ],
+
+    [ "esp:GND.2", "ledR:C", "black", [ "h0" ] ],
+    [ "esp:D4", "ledR:A", "red", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
