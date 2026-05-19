@@ -1,4 +1,3 @@
-
 services:
 
   redis:
@@ -34,11 +33,21 @@ services:
       - redis
       - triage-service
 
+  api-gateway:
+    build: ./backend/apps/api-gateway
+    container_name: emergency-gateway
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - TRIAGE_SERVICE_URL=http://triage-service:3001
+    depends_on:
+      - triage-service
+
   frontend:
     build: ./frontend
     container_name: emergency-frontend
     ports:
       - "3000:3000"
     depends_on:
-      - triage-service
-      - route-service
+      - api-gateway

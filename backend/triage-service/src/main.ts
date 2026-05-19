@@ -24,12 +24,13 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
 
-  await app.listen(3001);
+  await app.listen(3001, '0.0.0.0');  
   console.log(`
-  🏥 Triage Predictor Service
-  Port: 3001
-  Docs: http://localhost:3001/api
-  `);
+    🏥 Triage Predictor Service
+    Port: 3001
+    Docs: http://localhost:3001/api
+    `);
+
 }
 
 bootstrap();
