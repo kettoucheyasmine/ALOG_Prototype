@@ -5,7 +5,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { RouteInputDto }       from './dto/route-input.dto';
 import { RouteOutputDto }      from './dto/route-output.dto';
-import { RoutingEngine, PatientCoords } from './routing.engine';
+import { RoutingEngine, PatientCoords } from '../route/routing.engine';
 import { RedisService }        from '../cache/redis.service';
 import { CircuitBreakerService } from '../circuit-breaker/circuit-breaker.service';
 
@@ -35,10 +35,7 @@ export class RouteService {
     const response = await fetch(url, {
       headers: { 'User-Agent': 'EmergencyRoute/1.0' } // requis par Nominatim
     });
-    const data = await response.json() as Array<{
-      lat: string;
-      lon: string;
-    }>;
+    const data = await response.json();
 
     if (data.length === 0) throw new Error('Adresse introuvable');
 

@@ -1,16 +1,23 @@
+// main.ts
+
 import { NestFactory }     from '@nestjs/core';
 import { ValidationPipe }  from '@nestjs/common';
-import { RouteServiceModule }       from './route-service.module';
+import { AppModule }       from './app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(RouteServiceModule);
+  const app = await NestFactory.create(AppModule);
+
+  // ── Préfixe global /api ──
+  // Tous les endpoints deviennent /api/route/calculate
+  // Compatible API Gateway (Nginx, Kong, AWS API GW)
+  app.setGlobalPrefix('api');
 
   // ── CORS ──
   // Autorise le frontend React (3000) et un futur API Gateway
   app.enableCors({
     origin: [
-      'http://localhost:3000',   // frontend React
-      'http://localhost:3003',   // API Gateway local (Kong, etc.)
+      'http://localhost:5173',   // frontend React
+      'http://localhost:3000',   // API Gateway local (Kong, etc.)
     ],
     methods: ['GET', 'POST'],
     allowedHeaders: [
@@ -27,7 +34,7 @@ async function bootstrap() {
     transform: true,       // convertit automatiquement les types (string → number)
   }));
 
-  await app.listen(3002, '0.0.0.0');
+  await app.listen(3002);
   console.log('Route Calculator démarré sur http://localhost:3002');
   console.log('Endpoint : POST http://localhost:3002/api/route/calculate');
 }
