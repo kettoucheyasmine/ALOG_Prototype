@@ -1,9 +1,7 @@
-// route/route.module.ts
-
 import { Module }                from '@nestjs/common';
 import { RouteController }       from './route.controller';
 import { RouteService }          from './route.service';
-import { RoutingEngine }         from '../route/routing.engine';
+import { RoutingEngine }         from './routing.engine';
 import { HospitalService }       from '../hospital/hospital.service';
 import { RedisService }          from '../cache/redis.service';
 import { CircuitBreakerService } from '../circuit-breaker/circuit-breaker.service';

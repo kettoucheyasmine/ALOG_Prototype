@@ -41,13 +41,7 @@ services:
     environment:
       - PORT=3003
       - TRIAGE_SERVICE_URL=http://triage-service:3001
+      - ROUTE_SERVICE_URL=http://route-service:3002
     depends_on:
       - triage-service
-
-  frontend:
-    build: ./frontend
-    container_name: emergency-frontend
-    ports:
-      - "3000:3000"
-    depends_on:
-      - api-gateway
+      - route-service
