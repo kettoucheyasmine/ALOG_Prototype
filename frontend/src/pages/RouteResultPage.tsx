@@ -723,6 +723,7 @@ export default function RouteResultPage() {
           </div>
         </div>
 
+
         {confirmed && (
           <div className="fade-in" style={{ marginTop: 12 }}>
             <div style={{
@@ -745,6 +746,69 @@ export default function RouteResultPage() {
             </div>
           </div>
         )}
+
+       {/* ─── SIMULATION DEV ─── */}
+      <div style={{
+        marginTop: 28,
+        padding: "16px 20px",
+        borderRadius: 12,
+        border: "1.5px dashed rgba(33,54,68,0.2)",
+        background: "rgba(33,54,68,0.025)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 16,
+      }}>
+        <div>
+          <div style={{
+            fontSize: 12, fontWeight: 600, color: "#5A7A8A",
+            textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 4,
+          }}>
+            🛠 Environnement de développement
+          </div>
+          <div style={{ fontSize: 13, color: COLORS.principal, fontWeight: 500, marginBottom: 2 }}>
+            Dashboard ambulance (carte temps réel)
+          </div>
+          <div style={{ fontSize: 11, color: "#9A9490", lineHeight: 1.5 }}>
+            Visualisation de la simulation d'itinéraire : non destinée à l'affichage en production.
+          </div>
+        </div>
+
+        
+        <a href="http://localhost:5173/ambulance-dashboard"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "10px 18px",
+            background: "transparent",
+            border: "1.5px solid rgba(33,54,68,0.25)",
+            borderRadius: 9,
+            color: COLORS.principal,
+            fontSize: 13,
+            fontWeight: 600,
+            fontFamily: "'DM Sans', sans-serif",
+            textDecoration: "none",
+            whiteSpace: "nowrap",
+            cursor: "pointer",
+            transition: "all 0.18s",
+            flexShrink: 0,
+          }}
+          onMouseEnter={e => {
+            (e.currentTarget as HTMLAnchorElement).style.background = "rgba(33,54,68,0.07)";
+            (e.currentTarget as HTMLAnchorElement).style.borderColor = COLORS.principal;
+          }}
+          onMouseLeave={e => {
+            (e.currentTarget as HTMLAnchorElement).style.background = "transparent";
+            (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(33,54,68,0.25)";
+          }}
+        >
+          🗺 Voir le dashboard
+        </a>
+      </div>
+
       </main>
     </div>
   );
