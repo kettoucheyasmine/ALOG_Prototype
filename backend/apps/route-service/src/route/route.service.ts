@@ -1,6 +1,5 @@
-// route/route.service.ts
 // ── Couche Application : orchestration du pipeline Pipe-Filter ──
-// Ne fait PAS de calculs directs — délègue à RoutingEngine (couche Domaine)
+// Ne fait pas de calculs directs, délègue à RoutingEngine (couche Domaine)
 
 import { Injectable, Logger } from '@nestjs/common';
 import { RouteInputDto }       from './dto/route-input.dto';
@@ -12,13 +11,13 @@ import { CircuitBreakerService } from '../circuit-breaker/circuit-breaker.servic
 @Injectable()
 export class RouteService {
   private readonly logger = new Logger(RouteService.name);
-  private readonly TRAFFIC_TTL  = 30;  // secondes — fraîcheur trafic
-  private readonly HOSPITAL_TTL = 60;  // secondes — disponibilités hôpitaux
+  private readonly TRAFFIC_TTL  = 30;  // secondes, fraîcheur trafic
+  private readonly HOSPITAL_TTL = 60;  // secondes, disponibilités hôpitaux
 
   constructor(
     private readonly routingEngine:   RoutingEngine,         // couche Domaine
-    private readonly redisService:    RedisService,           // couche Infrastructure
-    private readonly circuitBreaker:  CircuitBreakerService,  // couche Infrastructure
+    private readonly redisService:    RedisService,           // couche Persistance
+    private readonly circuitBreaker:  CircuitBreakerService,  // couche Persistance
   ) {}
 
   private async geocodeAddress(address: string): Promise<PatientCoords> {
@@ -58,7 +57,7 @@ export class RouteService {
   async calculate(input: RouteInputDto): Promise<RouteOutputDto> {
     const start = Date.now();
 
-    // Coordonnées patient — reçues du frontend via DTO
+    // Coordonnées patient reçues du frontend via DTO
     const patientCoords = await this.geocodeAddress(input.patientAddress);
 
     // ── PIPELINE PIPE-FILTER : filtres en parallèle ──────────────────
@@ -133,7 +132,7 @@ export class RouteService {
 
     // Niveau 2 — API externe protégée par Circuit Breaker (timeout 2s)
     const fresh = await this.circuitBreaker.call(async () => {
-      // Production : Google Maps Platform / Here Traffic API
+      // Simulation du temps pris par l'appel API
       await new Promise(r => setTimeout(r, 80 + Math.random() * 120));
       return {
         congestionLevel: Math.random() > 0.7 ? 'high' : 'normal',

@@ -14,8 +14,8 @@ import { CircuitBreakerService } from '../circuit-breaker/circuit-breaker.servic
     RouteService,       // couche Application
     RoutingEngine,      // couche Domaine
     HospitalService,    // couche Domaine — données
-    RedisService,       // couche Infrastructure
-    CircuitBreakerService, // couche Infrastructure
+    RedisService,       // couche Persistance
+    CircuitBreakerService, // couche Persistance
   ],
 })
 export class RouteModule {}

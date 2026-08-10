@@ -3,12 +3,10 @@
 #include <PubSubClient.h>
 #include <ArduinoJson.h>
 
-// Configuration Réseau
 const char* ssid = "Wokwi-GUEST";
 const char* password = "";
 const char* mqtt_server = "broker.hivemq.com"; // Broker MQTT public de test
 
-// Sujets MQTT (Simule les topics prioritaires ou normaux vers Kafka)
 const char* topic_normal = "emergencyroute/vitals/normal";
 const char* topic_critical = "emergencyroute/vitals/critical";
 
@@ -22,7 +20,6 @@ const int ledRed = 4;        // LED rouge (Alerte)
 WiFiClient espClient;
 PubSubClient client(espClient);
 
-// Structure pour le stockage tampon hors-ligne (Ring Buffer)
 struct VitalRecord {
   int pulse;
   int spo2;
@@ -52,7 +49,6 @@ void reconnect() {
   while (!client.connected() && WiFi.status() == WL_CONNECTED && digitalRead(pinSwitchNet) == HIGH) {
     Serial.print("Tentative connexion MQTT...");
     
-    // Génère un ID unique avec un nombre aléatoire pour éviter le kick mutuel
     String clientId = "Ambulance_Device_" + String(random(0, 10000));
     
     if (client.connect(clientId.c_str())) {
@@ -78,7 +74,6 @@ void sendToMQTT(int pulse, int spo2, bool isCritical, bool isBuffered) {
   char buffer[256];
   serializeJson(doc, buffer);
 
-  // Choix du sujet (Bypass de la file d'attente ordinaire)
   const char* activeTopic = isCritical ? topic_critical : topic_normal;
   
   Serial.printf("Publication sur [%s] : %s\n", activeTopic, buffer);
@@ -96,7 +91,6 @@ void setup() {
 }
 
 void loop() {
-  // 1. Lecture des capteurs
   int rawSpO2 = analogRead(pinSpO2);
   int spo2 = map(rawSpO2, 0, 4095, 70, 100); // 70% a 100%
   int rawPulse = analogRead(pinPulse);
@@ -105,7 +99,6 @@ void loop() {
   bool networkAllowed = (digitalRead(pinSwitchNet) == HIGH);
   bool isCritical = (spo2 < 90 || pulse > 120 || pulse < 50);
 
-  // 2. Comportement local de sécurité
   if (isCritical || !networkAllowed) {
     digitalWrite(ledRed, HIGH);
     digitalWrite(ledGreen, LOW);
@@ -114,33 +107,28 @@ void loop() {
     digitalWrite(ledGreen, HIGH);
   }
 
-  // 3. Gestion de l'envoi ou de la mise en mémoire tampon
   if (networkAllowed && WiFi.status() == WL_CONNECTED) {
     if (!client.connected()) {
       reconnect();
     }
     client.loop();
 
-    // Vider le tampon offline s'il contient des données
     if (bufferIndex > 0) {
       Serial.printf("Connexion etablie. Envoi de %d enregistrements sauvegardes localement...\n", bufferIndex);
       for (int i = 0; i < bufferIndex; i++) {
         sendToMQTT(offlineBuffer[i].pulse, offlineBuffer[i].spo2, offlineBuffer[i].isAlert, true);
       }
-      bufferIndex = 0; // Réinitialisation du tampon
+      bufferIndex = 0; 
     }
 
-    // Envoyer la donnée actuelle
     sendToMQTT(pulse, spo2, isCritical, false);
   } else {
-    // Mode déconnecté (Tunnel) -> Stockage local pour garantir l'intégrité
     if (bufferIndex < BUFFER_SIZE) {
       offlineBuffer[bufferIndex] = {pulse, spo2, millis(), isCritical};
       bufferIndex++;
       Serial.printf("[HORS-LIGNE] Donnees sauvegardees localement (%d/%d)\n", bufferIndex, BUFFER_SIZE);
     } else {
       Serial.println("[HORS-LIGNE] Tampon plein, écrasement des anciennes donnees !");
-      // Décalage du ring buffer
       for(int i = 1; i < BUFFER_SIZE; i++) {
         offlineBuffer[i-1] = offlineBuffer[i];
       }
@@ -148,8 +136,7 @@ void loop() {
     }
   }
 
-  // 4. Fréquence adaptative (Compromis bande passante / sécurité)
-  // 2 secondes si le patient est en alerte, 8 secondes s'il est stable
+
   int sleepTime = isCritical ? 2000 : 8000;
   delay(sleepTime);
 }

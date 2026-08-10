@@ -7,22 +7,17 @@ import { AppModule }       from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // ── Préfixe global /api ──
-  // Tous les endpoints deviennent /api/route/calculate
-  // Compatible API Gateway (Nginx, Kong, AWS API GW)
-  app.setGlobalPrefix('api');
-
   // ── CORS ──
-  // Autorise le frontend React (3000) et un futur API Gateway
+  // Autorise le frontend React (3000) et API Gateway
   app.enableCors({
     origin: [
       'http://localhost:5173',   // frontend React
-      'http://localhost:3000',   // API Gateway local (Kong, etc.)
+      'http://localhost:3003',   // API Gateway local (Kong, etc.)
     ],
     methods: ['GET', 'POST'],
     allowedHeaders: [
       'Content-Type',
-      'Authorization',           // JWT — prêt pour l'API Gateway
+      'Authorization',           // JWT
       'X-Request-ID',            // traçabilité distribuée
     ],
   });

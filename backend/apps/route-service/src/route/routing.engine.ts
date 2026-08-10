@@ -1,6 +1,5 @@
-// routing/routing.engine.ts
 // ── Couche Domaine : calculs purs de routage ──
-// Responsabilité unique : Phase 1 et Phase 2, sans logique métier hôpital
+// Responsabilité unique : Phase 1 et Phase 2
 
 import { Injectable } from '@nestjs/common';
 import { HospitalService, HospitalWithDistance } from '../hospital/hospital.service';
@@ -21,7 +20,7 @@ export class RoutingEngine {
   constructor(private readonly hospitalService: HospitalService) {}
 
   // ── Phase 1 : Véhicule → Patient ──
-  // Simulation A*/Dijkstra — à remplacer par OSRM/GraphHopper en production
+  // Simulation A*/Dijkstra
   async computePhase1(patientCoords: PatientCoords): Promise<PhaseResult> {
     await new Promise(r => setTimeout(r, 50 + Math.random() * 100));
 
